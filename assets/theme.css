@@ -1,0 +1,59 @@
+/* Shared by the popup and the welcome page: font, colours, resets and small pieces. */
+@font-face {
+  font-family: "Manrope";
+  src: url("fonts/Manrope-latin.woff2") format("woff2");
+  font-weight: 500 800;
+  font-display: block;
+}
+
+/* Chinese, Japanese and Korean share characters that are drawn differently: each gets its own font. */
+:root { --font: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei"; }
+:root:lang(zh-Hans) { --font: "PingFang SC", "Noto Sans SC", "Microsoft YaHei"; }
+:root:lang(ja) { --font: "Hiragino Sans", "Noto Sans JP", "Yu Gothic UI", "Meiryo"; }
+:root:lang(ko) { --font: "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic"; }
+
+:root[data-theme="dark"] {
+  --bg: #1E1F22; --card: #26282C; --line: #34373D; --text: #ECEDEF; --muted: #9A9DA4; --abs: #C9CBD0; --seg: #393C42;
+  --acc: #E49A6E; --acc-bg: #3D2F28; --ok: #5DBB82; --mid: #E49A6E; --hot: #E5484D;
+  --gem: #8AB4F8; --gem-bg: #22304A;
+  --gpt: #3DBE9A; --gpt-bg: #1F3A33;
+  --muse: #F1E9D8; --muse-bg: #45413A; --muse-dot: #F1E9D8; --muse-ring: #F1E9D8;
+  --grok: #FFFFFF; --grok-bg: #000000; --grok-ring: #8A8D95;
+}
+:root[data-theme="light"] {
+  --bg: #F3F4F6; --card: #FFFFFF; --line: #E2E4E8; --text: #1F2125; --muted: #6B6F78; --abs: #3A3D44; --seg: #E5E7EB;
+  --acc: #C9683A; --acc-bg: #F7E5DA; --ok: #2E9A58; --mid: #D2703C; --hot: #D63A40;
+  --gem: #1A73E8; --gem-bg: #E3EDFD;
+  --gpt: #0E8A6A; --gpt-bg: #DDF3EC;
+  --muse: #6E6248; --muse-bg: #F1E9D8; --muse-dot: #F1E9D8; --muse-ring: #B5A788;
+  --grok: #FFFFFF; --grok-bg: #000000; --grok-ring: #000000;
+}
+
+* { box-sizing: border-box; }
+h1, h2, h3, p { margin: 0; }
+button, select, input { font: inherit; color: inherit; }
+a { color: inherit; text-decoration: none; }
+:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; border-radius: 6px; }
+[hidden] { display: none !important; }
+
+/* The letter tile of a service */
+.svc-logo { width: 18px; height: 18px; border-radius: 5px; display: grid; place-items: center; font: 800 10px "Manrope", sans-serif; }
+.svc-logo.claude { background: var(--acc-bg); color: var(--acc); }
+.svc-logo.gemini { background: var(--gem-bg); color: var(--gem); }
+.svc-logo.chatgpt { background: var(--gpt-bg); color: var(--gpt); }
+.svc-logo.muse { background: var(--muse-bg); color: var(--muse); }
+.svc-logo.grok { background: var(--grok-bg); color: var(--grok); }
+
+/* Buttons */
+.action-btn {
+  display: inline-block; padding: 5px 14px; border-radius: 8px; border: 1px solid var(--line);
+  background: var(--bg); font-size: 12.5px; cursor: pointer;
+}
+.action-btn:hover { border-color: var(--muted); }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.seg button { border: none; background: transparent; padding: 4px 14px; font-size: 12.5px; color: var(--muted); cursor: pointer; }
+.seg button[aria-checked="true"] { background: var(--acc); color: #fff; font-weight: 600; }
+select, input[type="text"] {
+  border: 1px solid var(--line); border-radius: 6px; background: var(--card); padding: 2px 6px;
+}
+.hint { color: var(--muted); font-size: 11.5px; margin-top: 6px; }

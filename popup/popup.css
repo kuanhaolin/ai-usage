@@ -1,0 +1,130 @@
+/* Colours, fonts and shared pieces come from ../assets/theme.css. */
+html, body { margin: 0; width: 340px; background: var(--bg); color: var(--text); }
+body {
+  padding: 14px 14px 16px;
+  font: 13px/1.45 var(--font), sans-serif;
+}
+.num { font-family: "Manrope", var(--font), sans-serif; font-variant-numeric: tabular-nums; }
+
+/* Header */
+.hd { display: flex; align-items: center; gap: 8px; padding: 2px 4px 12px; }
+.logo { width: 22px; height: 22px; display: block; }
+.ttl { font-size: 16px; font-weight: 700; }
+.plan { font-size: 11.5px; font-weight: 700; color: var(--acc); background: var(--acc-bg); padding: 1px 9px; border-radius: 999px; white-space: nowrap; }
+.actions { margin-left: auto; display: flex; gap: 4px; }
+.icon-btn {
+  width: 26px; height: 26px; display: grid; place-items: center; padding: 0;
+  border: none; border-radius: 7px; background: transparent; color: var(--muted); font-size: 15px; cursor: pointer;
+}
+.icon-btn:hover { background: var(--card); color: var(--text); }
+.icon-btn:disabled { opacity: .45; cursor: default; }
+
+/* Usage view: one section per service */
+.svc-hd { display: flex; align-items: center; gap: 7px; padding: 0 4px 8px; }
+.svc-name { font-weight: 700; font-size: 14px; }
+.svc-status { margin-left: auto; color: var(--muted); font-size: 12px; text-align: right; }
+.plan.gemini { color: var(--gem); background: var(--gem-bg); }
+.plan.chatgpt { color: var(--gpt); background: var(--gpt-bg); }
+.plan.muse { color: var(--muse); background: var(--muse-bg); }
+.plan.grok { color: var(--grok); background: var(--grok-bg); }
+.svc:not([hidden]) ~ .svc { margin-top: 14px; }
+
+/* "tabs" layout: one service at a time */
+.svc-tabs { display: flex; gap: 4px; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 3px; margin-bottom: 12px; }
+.svc-tab {
+  flex: 1; display: flex; align-items: center; justify-content: center; gap: 6px; padding: 5px 0;
+  border: none; border-radius: 7px; background: transparent; color: var(--muted); font-size: 13px; font-weight: 600; cursor: pointer;
+}
+.svc-tab[aria-selected="true"] { background: var(--bg); color: var(--text); box-shadow: 0 1px 2px rgba(0, 0, 0, .25); }
+/* Four or five tabs: narrower, each as wide as its name needs. */
+.svc-tabs.many { gap: 0; }
+.many .svc-tab { flex: 1 1 auto; gap: 4px; font-size: 12px; }
+/* Each service's own colour: Claude orange, Gemini blue, ChatGPT teal, Muse off-white, Grok black
+   (these two with an edge, to be seen on white and on black). */
+.svc-dot { width: 7px; height: 7px; border-radius: 50%; }
+.svc-dot.claude { background: var(--acc); }
+.svc-dot.gemini { background: var(--gem); }
+.svc-dot.chatgpt { background: var(--gpt); }
+.svc-dot.grok { background: var(--grok-bg); box-shadow: inset 0 0 0 1px var(--grok-ring); }
+.svc-dot.muse { background: var(--muse-dot); box-shadow: inset 0 0 0 1px var(--muse-ring); }
+.svc-link { display: block; margin: 0 4px 6px; }
+
+.sub-hd { display: flex; justify-content: space-between; align-items: baseline; padding: 0 4px 8px; color: var(--muted); font-size: 12.5px; }
+.sub-title { color: var(--text); font-weight: 600; font-size: 14px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 13px 15px; margin-bottom: 10px; }
+
+.row1 { display: flex; justify-content: space-between; align-items: baseline; }
+.row1 b { font-size: 14px; font-weight: 700; }
+.row1 span { color: var(--muted); font-size: 12px; }
+.row2 { display: flex; align-items: center; gap: 14px; margin: 4px 0 6px; }
+.big { font-size: 40px; font-weight: 700; line-height: 1; letter-spacing: -.02em; min-width: 92px; }
+.big small { font-size: 18px; color: var(--muted); font-weight: 600; margin-left: 1px; }
+.segs { flex: 1; display: grid; grid-template-columns: repeat(10, 1fr); gap: 3px; }
+.segs i { height: 12px; border-radius: 3px; background: var(--seg); }
+.row3 { display: flex; justify-content: space-between; gap: 8px; color: var(--muted); font-size: 12px; }
+.row3 .abs { color: var(--abs); }
+.forecast { margin-top: 6px; color: var(--mid); font-size: 11.5px; text-wrap: balance; }
+
+.tier-ok .big, .tier-ok.big { color: var(--ok); }
+.tier-mid .big, .tier-mid.big { color: var(--mid); }
+.tier-hot .big, .tier-hot.big { color: var(--hot); }
+.tier-none .big { color: var(--muted); }
+.tier-ok .segs i.on { background: var(--ok); }
+.tier-mid .segs i.on { background: var(--mid); }
+.tier-hot .segs i.on { background: var(--hot); }
+
+.extra-top { display: flex; justify-content: space-between; color: var(--muted); font-size: 12.5px; margin-bottom: 8px; }
+.extra-top a:hover { color: var(--text); }
+.cols { display: grid; grid-template-columns: 1fr 1px 1fr; gap: 14px; }
+.cols.single { grid-template-columns: 1fr; }
+.vline { background: var(--line); }
+.lab { color: var(--muted); font-size: 12.5px; margin-bottom: 2px; }
+.val { font-size: 30px; font-weight: 700; line-height: 1.15; }
+.val.muted { color: var(--muted); font-size: 20px; line-height: 1.7; }
+.val.words { font-size: 18px; line-height: 1.4; }
+.note { color: var(--muted); font-size: 11.5px; }
+.exp { border-top: 1px solid var(--line); margin-top: 10px; padding-top: 8px; color: var(--muted); font-size: 12px; display: flex; align-items: center; gap: 7px; }
+.exp::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--acc); flex: none; }
+#gpt-resets-exp::before { background: var(--gpt); }
+
+/* Services not in use: one line each */
+.compact-rows { margin: 14px 0 10px; padding: 4px 12px; }
+.compact-row { display: flex; align-items: center; gap: 7px; padding: 7px 0; font-size: 12.5px; }
+.compact-row + .compact-row { border-top: 1px solid var(--line); }
+.compact-row .name { font-weight: 600; }
+.compact-row .why { color: var(--muted); }
+.compact-row .link-btn { margin-left: auto; white-space: nowrap; }
+
+.message { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+.message.bare { background: none; border: 0; padding: 0 4px; }
+.message-title { font-size: 14px; font-weight: 600; }
+.probe-btn { margin: 0 4px 10px; }
+
+/* Settings view */
+.set-hd { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 0 4px 6px; }
+.set-hd h2 { font-size: 14px; font-weight: 700; }
+.link-btn { justify-self: start; border: none; background: none; padding: 2px 0; color: var(--acc); font-size: 12.5px; cursor: pointer; }
+.grp { padding: 10px 4px; border-bottom: 1px solid var(--line); }
+/* No divider under the last group shown (the probe group at the end is hidden when it is not included). */
+.grp:not(:has(~ .grp:not([hidden]))) { border-bottom: none; }
+.grp h3 { font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+.show-menu { margin-top: 6px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); }
+.show-menu summary { display: flex; align-items: center; gap: 7px; padding: 6px 10px; font-size: 12.5px; font-weight: 600; cursor: pointer; }
+.show-menu summary::after {
+  content: ""; width: 6px; height: 6px; margin: -3px 2px 0 1px;
+  border: solid var(--muted); border-width: 0 1.5px 1.5px 0; transform: rotate(45deg);
+}
+.show-menu[open] summary::after { margin-top: 3px; transform: rotate(225deg); }
+.show-menu .svc-logo { width: 16px; height: 16px; font-size: 9px; border-radius: 4px; }
+.show-menu .shown { margin-left: auto; color: var(--muted); font-weight: 400; }
+.add-row { display: flex; align-items: center; gap: 7px; padding: 6px 10px; font-size: 12.5px; font-weight: 600; }
+.add-row .link-btn { margin-left: auto; padding: 0; }
+.show-menu .remove-btn { margin: 0 11px 9px; font-size: 12px; }
+.show-menu .check { margin: 0; padding: 4px 10px 4px 11px; }
+.show-menu .check:last-child { padding-bottom: 9px; }
+.check { display: flex; align-items: center; gap: 8px; margin: 4px 0 4px 2px; cursor: pointer; }
+.check input { width: 15px; height: 15px; margin: 0; accent-color: var(--acc); }
+.refresh-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+#refresh-custom { width: 52px; text-align: center; }
+#refresh-custom[aria-invalid="true"] { border-color: var(--hot); }
+.hint.invalid { color: var(--hot); }

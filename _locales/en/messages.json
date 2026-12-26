@@ -1,0 +1,8 @@
+{
+  "extName": {
+    "message": "AI Usage"
+  },
+  "extDescription": {
+    "message": "See your Claude, ChatGPT, Gemini, Grok and Muse usage limits and reset times in the toolbar."
+  }
+}

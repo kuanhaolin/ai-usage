@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>AI Usage</title>
+  <script src="theme.js"></script>
+  <link rel="icon" href="../icons/icon-32.png">
+  <link rel="stylesheet" href="../assets/theme.css">
+  <link rel="stylesheet" href="welcome.css">
+</head>
+<body>
+  <!-- Opened once, after the first install (background.js). Text in [data-i18n] is replaced with the chosen language. -->
+  <main>
+    <header>
+      <img src="../icons/logo.svg" alt="">
+      <h1 data-i18n="welcomeTitle">AI Usage 裝好了</h1>
+      <select id="lang-select" data-i18n-label="language"></select>
+    </header>
+
+    <ol>
+      <li>
+        <div class="step-hd">
+          <h2 data-i18n="welcomePin">把圖示釘在工具列</h2>
+          <span class="state" id="pin-state" role="status"></span>
+        </div>
+      </li>
+      <li>
+        <div class="step-hd"><h2 data-i18n="welcomeServices">你在用哪些服務？</h2></div>
+        <div id="services"></div>
+      </li>
+      <li>
+        <div class="step-hd">
+          <h2 data-i18n="alerts">快用完時提醒我</h2>
+          <div class="seg" role="radiogroup" data-i18n-label="alerts">
+            <button type="button" role="radio" data-alerts="off" data-i18n="switchOff">關</button>
+            <button type="button" role="radio" data-alerts="on" data-i18n="switchOn">開</button>
+          </div>
+        </div>
+        <p data-i18n="alertsHint">到 80% 和重設時通知</p>
+      </li>
+    </ol>
+
+    <footer data-i18n="welcomeDone">好了就可以關掉這一頁。</footer>
+  </main>
+  <script type="module" src="welcome.js"></script>
+</body>
+</html>

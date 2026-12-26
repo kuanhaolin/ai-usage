@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <title>AI Usage</title>
+  <link rel="stylesheet" href="../assets/theme.css">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <!-- Text in [data-i18n] (and [data-i18n-label] for aria-label/title) is replaced with the chosen language. -->
+  <header class="hd">
+    <img class="logo" src="../icons/logo.svg" alt="">
+    <h1 class="ttl" data-i18n="appTitle">AI Usage</h1>
+    <div class="actions">
+      <button class="icon-btn" id="btn-refresh" type="button" data-i18n-label="refresh">⟳</button>
+      <button class="icon-btn" id="btn-theme" type="button">☀</button>
+      <button class="icon-btn" id="btn-settings" type="button" data-i18n-label="settings">⚙</button>
+    </div>
+  </header>
+
+  <main id="usage-view">
+    <div class="svc-tabs" id="svc-tabs" role="tablist" hidden>
+      <button class="svc-tab" type="button" role="tab" data-service="claude"><span class="svc-dot claude" aria-hidden="true"></span>Claude</button>
+      <button class="svc-tab" type="button" role="tab" data-service="gemini"><span class="svc-dot gemini" aria-hidden="true"></span>Gemini</button>
+      <button class="svc-tab" type="button" role="tab" data-service="chatgpt"><span class="svc-dot chatgpt" aria-hidden="true"></span>ChatGPT</button>
+      <button class="svc-tab" type="button" role="tab" data-service="muse"><span class="svc-dot muse" aria-hidden="true"></span>Muse</button>
+      <button class="svc-tab" type="button" role="tab" data-service="grok"><span class="svc-dot grok" aria-hidden="true"></span>Grok</button>
+    </div>
+    <section class="svc" id="claude-section">
+    <div class="svc-hd">
+      <span class="svc-logo claude" aria-hidden="true">C</span>
+      <span class="svc-name">Claude</span>
+      <span class="plan" id="plan" hidden></span>
+      <span class="svc-status" id="status"></span>
+    </div>
+
+    <section class="card message" id="message" hidden>
+      <p class="message-title" id="message-title"></p>
+      <button class="action-btn" id="message-btn" type="button" hidden></button>
+      <a class="action-btn" id="message-link" target="_blank" rel="noopener" hidden></a>
+    </section>
+
+    <button class="action-btn probe-btn" id="btn-probe" type="button" data-i18n="openProbe" hidden>開啟資料探測頁</button>
+
+    <div id="windows"></div>
+
+    <section class="card extra" id="extra" hidden>
+      <div class="extra-top">
+        <span data-i18n="extra">額外容量</span>
+        <a href="https://claude.ai/settings/usage" target="_blank" rel="noopener">claude.ai ↗</a>
+      </div>
+      <div class="cols" id="extra-cols">
+        <div class="col" id="col-credits">
+          <div class="lab" data-i18n="credits">用量點數</div>
+          <div class="val num" id="credits-val"></div>
+          <div class="note" id="credits-note"></div>
+          <div class="note" id="credits-limit" hidden></div>
+        </div>
+        <div class="vline" id="extra-vline"></div>
+        <div class="col" id="col-resets">
+          <div class="lab" data-i18n="resets">使用量重設</div>
+          <div class="val num" id="resets-val"></div>
+          <div class="note" id="resets-note"></div>
+        </div>
+      </div>
+      <div class="exp" id="resets-exp" hidden></div>
+    </section>
+    </section>
+
+    <section class="svc" id="gemini-section">
+      <div class="svc-hd">
+        <span class="svc-logo gemini" aria-hidden="true">G</span>
+        <span class="svc-name">Gemini</span>
+        <span class="plan gemini" id="gemini-plan" hidden></span>
+        <span class="svc-status" id="gemini-status"></span>
+      </div>
+      <section class="card message" id="gemini-message" hidden>
+        <p class="message-title" id="gemini-message-title"></p>
+        <button class="action-btn" id="gemini-open" type="button"></button>
+      </section>
+      <div id="gemini-windows"></div>
+      <button class="link-btn svc-link" id="gemini-open-small" type="button" data-i18n="openGemini" hidden>開啟 Gemini</button>
+    </section>
+
+    <section class="svc" id="chatgpt-section">
+      <div class="svc-hd">
+        <span class="svc-logo chatgpt" aria-hidden="true">O</span>
+        <span class="svc-name">ChatGPT</span>
+        <span class="plan chatgpt" id="chatgpt-plan" hidden></span>
+        <span class="svc-status" id="chatgpt-status"></span>
+      </div>
+
+      <section class="card message" id="gpt-message" hidden>
+        <p class="message-title" id="gpt-message-title"></p>
+        <button class="action-btn" id="gpt-message-btn" type="button" hidden></button>
+        <a class="action-btn" id="gpt-message-link" target="_blank" rel="noopener" hidden></a>
+      </section>
+
+      <div id="chatgpt-windows"></div>
+
+      <section class="card extra" id="gpt-extra" hidden>
+        <div class="extra-top">
+          <span data-i18n="extra">額外容量</span>
+          <a href="https://chatgpt.com/codex/settings/usage" target="_blank" rel="noopener">chatgpt.com ↗</a>
+        </div>
+        <div class="cols" id="gpt-extra-cols">
+          <div class="col" id="gpt-col-credits">
+            <div class="lab" data-i18n="credits">用量點數</div>
+            <div class="val num" id="gpt-credits-val"></div>
+            <div class="note" id="gpt-credits-note"></div>
+            <div class="note" id="gpt-credits-limit" hidden></div>
+          </div>
+          <div class="vline" id="gpt-extra-vline"></div>
+          <div class="col" id="gpt-col-resets">
+            <div class="lab" data-i18n="resets">使用量重設</div>
+            <div class="val num" id="gpt-resets-val"></div>
+            <div class="note" id="gpt-resets-note"></div>
+          </div>
+        </div>
+        <div class="exp" id="gpt-resets-exp" hidden></div>
+      </section>
+    </section>
+
+    <section class="svc" id="muse-section">
+      <div class="svc-hd">
+        <span class="svc-logo muse" aria-hidden="true">M</span>
+        <span class="svc-name">Muse</span>
+        <span class="plan muse" id="muse-plan" hidden></span>
+        <span class="svc-status" id="muse-status"></span>
+      </div>
+      <section class="card message" id="muse-message" hidden>
+        <p class="message-title" id="muse-message-title"></p>
+        <button class="action-btn" id="muse-open" type="button"></button>
+      </section>
+      <div id="muse-windows"></div>
+      <section class="card extra" id="muse-extra" hidden>
+        <div class="extra-top">
+          <span data-i18n="extra">額外容量</span>
+          <a href="https://muse.ai/" target="_blank" rel="noopener">muse.ai ↗</a>
+        </div>
+        <div class="lab" data-i18n="extraTokens">額外 token</div>
+        <div class="val num" id="muse-credits-val"></div>
+        <div class="note" id="muse-credits-note"></div>
+        <div class="note" id="muse-credits-limit" hidden></div>
+      </section>
+      <button class="link-btn svc-link" id="muse-open-small" type="button" data-i18n="openMuse" hidden>開啟 Muse</button>
+    </section>
+
+    <section class="svc" id="grok-section">
+      <div class="svc-hd">
+        <span class="svc-logo grok" aria-hidden="true">X</span>
+        <span class="svc-name">Grok</span>
+        <span class="plan grok" id="grok-plan" hidden></span>
+        <span class="svc-status" id="grok-status"></span>
+      </div>
+      <section class="card message" id="grok-message" hidden>
+        <p class="message-title" id="grok-message-title"></p>
+        <button class="action-btn" id="grok-message-btn" type="button" hidden></button>
+        <a class="action-btn" id="grok-message-link" target="_blank" rel="noopener" hidden></a>
+      </section>
+      <div id="grok-windows"></div>
+      <section class="card extra" id="grok-extra" hidden>
+        <div class="extra-top">
+          <span data-i18n="extra">額外容量</span>
+          <a href="https://grok.com/?_s=usage" target="_blank" rel="noopener">grok.com ↗</a>
+        </div>
+        <div class="lab" data-i18n="credits">用量點數</div>
+        <div class="val num" id="grok-credits-val"></div>
+        <div class="note" id="grok-credits-note"></div>
+        <div class="note" id="grok-credits-limit" hidden></div>
+      </section>
+    </section>
+
+    <!-- Services that are not in use, one line each (lib/service-line.js). -->
+    <section class="card compact-rows" id="compact-rows" hidden></section>
+
+    <section class="card message" id="empty-message" hidden>
+      <p class="message-title" id="empty-title">到設定裡至少勾一項</p>
+      <button class="action-btn" id="empty-open-settings" type="button" data-i18n="openSettings">開啟設定</button>
+    </section>
+  </main>
+
+  <main id="settings-view" hidden>
+    <div class="set-hd">
+      <button class="link-btn" id="btn-back" type="button" data-i18n="back">‹ 返回</button>
+      <h2 data-i18n="settings">設定</h2>
+      <span class="spacer"></span>
+    </div>
+
+    <section class="grp">
+      <h3 data-i18n="showInPopup">小視窗顯示</h3>
+      <div id="show-list"></div>
+    </section>
+
+    <section class="grp">
+      <h3 data-i18n="badgeShows">工具列圖示顯示</h3>
+      <select id="badge-select" data-i18n-label="badgeShows">
+        <option value="auto" data-i18n="badgeAuto">自動</option>
+        <option value="claude">Claude</option>
+        <option value="chatgpt">ChatGPT</option>
+        <option value="gemini">Gemini</option>
+        <option value="muse">Muse</option>
+        <option value="grok">Grok</option>
+      </select>
+    </section>
+
+    <section class="grp">
+      <h3 data-i18n="alerts">快用完時提醒我</h3>
+      <div class="seg" role="radiogroup" data-i18n-label="alerts">
+        <button type="button" role="radio" data-alerts="off" data-i18n="switchOff">關</button>
+        <button type="button" role="radio" data-alerts="on" data-i18n="switchOn">開</button>
+      </div>
+      <p class="hint" data-i18n="alertsHint">到 80% 和重設時通知</p>
+    </section>
+
+    <section class="grp">
+      <h3 data-i18n="pctShows">數字顯示</h3>
+      <div class="seg" role="radiogroup" data-i18n-label="pctShows">
+        <button type="button" role="radio" data-pct-mode="used" data-i18n="used">已使用</button>
+        <button type="button" role="radio" data-pct-mode="left" data-i18n="left">剩餘</button>
+      </div>
+    </section>
+
+    <section class="grp">
+      <h3 data-i18n="layout">版面</h3>
+      <div class="seg" role="radiogroup" data-i18n-label="layout">
+        <button type="button" role="radio" data-layout="stacked" data-i18n="layoutStacked">上下排</button>
+        <button type="button" role="radio" data-layout="tabs" data-i18n="layoutTabs">分頁</button>
+      </div>
+    </section>
+
+    <section class="grp">
+      <h3 data-i18n="popupSize">視窗大小</h3>
+      <div class="seg" role="radiogroup" data-i18n-label="popupSize">
+        <button type="button" role="radio" data-size="small" data-i18n="sizeSmall">小</button>
+        <button type="button" role="radio" data-size="medium" data-i18n="sizeMedium">中</button>
+        <button type="button" role="radio" data-size="standard" data-i18n="sizeStandard">標準</button>
+      </div>
+    </section>
+
+    <section class="grp">
+      <h3 data-i18n="language">語言</h3>
+      <select id="lang-select" data-i18n-label="language"></select>
+    </section>
+
+    <section class="grp">
+      <h3 data-i18n="autoRefresh">自動更新</h3>
+      <div class="refresh-row">
+        <span data-i18n="every">每</span>
+        <select id="refresh-select" data-i18n-label="refreshAria">
+          <option value="1">1 分鐘</option>
+          <option value="5">5 分鐘</option>
+          <option value="15">15 分鐘</option>
+          <option value="30">30 分鐘</option>
+          <option value="custom" data-i18n="custom">自訂…</option>
+        </select>
+        <span id="custom-wrap" hidden>
+          <input id="refresh-custom" type="text" inputmode="numeric" data-i18n-label="customAria">
+          <span data-i18n="minutes">分鐘</span>
+        </span>
+      </div>
+      <p class="hint" id="refresh-hint" data-i18n="customHint" hidden>最少 1 分鐘，只能填整數</p>
+    </section>
+
+    <section class="grp" id="probe-settings">
+      <button class="link-btn" id="btn-probe-settings" type="button" data-i18n="openProbe">開啟資料探測頁</button>
+      <p class="hint" data-i18n="probeHint">讀不到資料時，用來檢查 claude.ai 實際回傳了什麼。</p>
+    </section>
+  </main>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>
